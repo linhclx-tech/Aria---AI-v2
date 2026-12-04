@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="description" content="Cherry AI - Người bạn AI song ngữ của bạn">
+  <title>Cherry AI - Your AI Friend</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="cherry-logo">🍒</div>
+      <h1>Cherry AI</h1>
+      <p>Người bạn AI luôn sẵn sàng lắng nghe bạn.</p>
+
+      <form id="loginForm">
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="Nhập mật khẩu của bạn"
+          required
+        >
+        <button type="submit">Đăng nhập</button>
+      </form>
+
+      <div id="loginError" class="error"></div>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-screen hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span>🍒</span>
+        <div>
+          <strong>Cherry AI</strong>
+          <small>Your AI Friend</small>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="side-button">
+        ＋ Cuộc trò chuyện mới
+      </button>
+
+      <div class="side-section">
+        <small>KHÔNG GIAN CỦA BẠN</small>
+
+        <button class="side-button active" data-page="chat">
+          💬 Trò chuyện
+        </button>
+
+        <button class="side-button" data-page="memories">
+          🧠 Ký ức của Cherry
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="status">
+          <span class="online-dot"></span>
+          Cherry AI sẵn sàng
+        </div>
+        <button id="logoutBtn" class="side-button">
+          ↪ Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button id="menuBtn" class="menu-button">☰</button>
+
+        <div>
+          <strong id="pageTitle">Trò chuyện với Cherry</strong>
+          <small id="connectionStatus">Đang kiểm tra kết nối...</small>
+        </div>
+
+        <select id="languageSelect" aria-label="Ngôn ngữ giao diện">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
+      </header>
+
+      <section id="chatPage" class="page">
+
+        <div class="welcome" id="welcome">
+          <div class="avatar">🍒</div>
+          <h1>Xin chào! Mình là Cherry.</h1>
+          <p>
+            Rất vui được gặp bạn. Hôm nay bạn muốn trò chuyện
+            về điều gì?
+          </p>
+
+          <div class="suggestions">
+            <button data-prompt="Hãy giới thiệu về bạn nhé!">
+              👋 Giới thiệu về bạn
+            </button>
+
+            <button data-prompt="Hôm nay chúng ta cùng học tiếng Anh nhé!">
+              📚 Học tiếng Anh
+            </button>
+
+            <button data-prompt="Hãy kể cho tôi nghe một câu chuyện thú vị.">
+              ✨ Kể chuyện thú vị
+            </button>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div id="typingIndicator" class="typing hidden">
+          🍒 Cherry đang suy nghĩ...
+        </div>
+
+        <div class="composer-area">
+          <div class="voice-hint">
+            Nhấn micro để nói chuyện với Cherry.
+          </div>
+
+          <div class="composer">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Nhắn tin cho Cherry..."
+            ></textarea>
+
+            <button id="micBtn" class="mic-button" title="Ghi âm">
+              🎤
+            </button>
+
+            <button id="sendBtn" class="send-button">
+              Gửi ↑
+            </button>
+          </div>
+
+          <div class="disclaimer">
+            Cherry AI là trí tuệ nhân tạo. Giọng nói phát ra
+            được tạo bởi công nghệ AI.
+          </div>
+        </div>
+      </section>
+
+      <section id="memoriesPage" class="page hidden">
+        <div class="memory-container">
+          <div class="memory-heading">
+            <div>
+              <h1>🧠 Ký ức của Cherry</h1>
+              <p>
+                Những thông tin bạn cho phép Cherry lưu lại.
+              </p>
+            </div>
+          </div>
+
+          <form id="memoryForm" class="memory-form">
+            <textarea
+              id="memoryInput"
+              placeholder="Ví dụ: Tôi thích nghe nhạc và học tiếng Anh..."
+              required
+            ></textarea>
+            <button type="submit">+ Lưu ký ức</button>
+          </form>
+
+          <div id="memoryList" class="memory-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

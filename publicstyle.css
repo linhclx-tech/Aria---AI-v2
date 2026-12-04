@@ -1,0 +1,553 @@
+
+:root {
+  --pink: #e96b91;
+  --pink-dark: #d84e7c;
+  --pink-light: #fff0f5;
+  --background: #fff9fb;
+  --text: #39313a;
+  --muted: #92858e;
+  --border: #f0e4e9;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top left, #ffe1ec, transparent 50%),
+    var(--background);
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 24px;
+  box-shadow: 0 15px 50px #dca9ba30;
+}
+
+.cherry-logo {
+  font-size: 65px;
+}
+
+.login-card h1 {
+  color: var(--pink-dark);
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.login-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 20px 0 12px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pink);
+  color: white;
+  font-weight: bold;
+}
+
+/* MAIN LAYOUT */
+
+.app-screen {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 30px;
+}
+
+.brand > span {
+  font-size: 35px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 21px;
+  color: var(--pink-dark);
+}
+
+.brand small {
+  color: var(--muted);
+}
+
+.side-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 13px;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.side-button:hover,
+.side-button.active {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+}
+
+.side-section {
+  margin-top: 35px;
+}
+
+.side-section > small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0 10px 12px;
+  letter-spacing: 1px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 12px 8px;
+}
+
+.online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #36bb82;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 75px;
+  padding: 0 30px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.topbar strong,
+.topbar small {
+  display: block;
+}
+
+.topbar small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.topbar select {
+  border: 1px solid var(--border);
+  padding: 9px;
+  border-radius: 9px;
+  background: white;
+}
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* WELCOME */
+
+.welcome {
+  margin: auto;
+  text-align: center;
+  padding: 30px 20px;
+  max-width: 680px;
+}
+
+.avatar {
+  font-size: 85px;
+  margin-bottom: 10px;
+}
+
+.welcome h1 {
+  color: var(--pink-dark);
+  font-size: 29px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.suggestions button {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 12px 15px;
+  border-radius: 20px;
+  color: var(--text);
+}
+
+.suggestions button:hover {
+  background: var(--pink-light);
+}
+
+/* CHAT */
+
+.chat-messages {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 25px 25px 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 20px;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: 78%;
+  padding: 14px 17px;
+  border-radius: 18px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.assistant .message-bubble {
+  background: white;
+  border: 1px solid var(--border);
+  border-top-left-radius: 5px;
+}
+
+.message.user .message-bubble {
+  background: var(--pink);
+  color: white;
+  border-top-right-radius: 5px;
+}
+
+.message-avatar {
+  font-size: 24px;
+}
+
+.typing {
+  padding: 8px 30px;
+  color: var(--pink-dark);
+  font-size: 13px;
+}
+
+/* COMPOSER */
+
+.composer-area {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 15px 25px 20px;
+}
+
+.voice-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 5px 20px #e4c3d130;
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 130px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  padding: 10px;
+  background: transparent;
+  line-height: 1.5;
+}
+
+.mic-button,
+.send-button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+
+.mic-button {
+  background: var(--pink-light);
+  font-size: 20px;
+}
+
+.mic-button.recording {
+  background: #ffdfdf;
+  animation: pulse 1s infinite;
+}
+
+.send-button {
+  background: var(--pink);
+  color: white;
+  font-weight: bold;
+}
+
+.disclaimer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.1); }
+}
+
+/* MEMORIES */
+
+.memory-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 25px;
+}
+
+.memory-heading h1 {
+  color: var(--pink-dark);
+}
+
+.memory-heading p {
+  color: var(--muted);
+}
+
+.memory-form {
+  margin: 25px 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.memory-form textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.memory-form button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  background: var(--pink);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+}
+
+.memory-item {
+  background: white;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.memory-item p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.memory-item button {
+  border: 0;
+  background: #fff0f0;
+  color: #d44;
+  border-radius: 8px;
+  padding: 8px;
+  align-self: flex-start;
+}
+
+/* OTHER */
+
+.error {
+  color: #d44;
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #39313a;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 12px;
+  z-index: 100;
+  max-width: 90%;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+    box-shadow: 5px 0 20px #0001;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .topbar {
+    height: 65px;
+    padding: 0 12px;
+  }
+
+  .chat-messages {
+    padding: 15px 12px;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+  }
+
+  .composer-area {
+    padding: 10px 10px 15px;
+  }
+
+  .composer {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .send-button {
+    padding: 12px;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .suggestions {
+    flex-direction: column;
+  }
+
+  .suggestions button {
+    width: 100%;
+  }
+}
